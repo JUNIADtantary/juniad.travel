@@ -1,0 +1,74 @@
+// Mobile menu toggle
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", () => nav.classList.toggle("open"));
+nav.querySelectorAll("a").forEach((link) =>
+  link.addEventListener("click", () => nav.classList.remove("open"))
+);
+
+// Filter places by type
+const filterButtons = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll("#placesGrid .card");
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const type = btn.dataset.filter;
+    cards.forEach((card) => {
+      const show = type === "all" || card.dataset.type === type;
+      card.classList.toggle("hide", !show);
+    });
+  });
+});
+
+// "Enquire" buttons fill the package dropdown and jump to the form
+document.querySelectorAll(".book").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.getElementById("package").value = btn.dataset.pkg;
+    document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// Simple form validation
+const form = document.getElementById("contactForm");
+const formMsg = document.getElementById("formMsg");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if (!name) {
+    showMessage("Enter your name.", "error");
+    return;
+  }
+  if (!emailOk) {
+    showMessage("Enter a valid email address.", "error");
+    return;
+  }
+
+  const pkg = document.getElementById("package").value || "Not selected";
+  const message = document.getElementById("message").value.trim();
+  const text =
+    `Hi, I'm ${name}.\nEmail: ${email}\nPackage: ${pkg}\n${message}`;
+
+  window.open(
+    "https://wa.me/916006555173?text=" + encodeURIComponent(text),
+    "_blank"
+  );
+  showMessage("Opening WhatsApp to send your enquiry.", "ok");
+  form.reset();
+});
+
+function showMessage(text, type) {
+  formMsg.textContent = text;
+  formMsg.className = "msg " + type;
+}
+
+// Footer year
+document.getElementById("year").textContent = new Date().getFullYear();

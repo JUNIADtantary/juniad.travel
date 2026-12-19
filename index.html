@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kashmir Travel | Explore Paradise on Earth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Karla:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="#home" class="logo">Kashmir Trails</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
+    <nav id="nav">
+      <a href="#places">Places</a>
+      <a href="#seasons">Best time</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Kashmir, the way the locals know it.</h1>
+      <p>Shikara rides on Dal Lake, snow meadows in Gulmarg, and apple orchards in Pahalgam. Plan your trip in one place.</p>
+      <a href="#packages" class="btn">See packages</a>
+    </div>
+  </section>
+
+  <section class="section" id="places">
+    <h2>Places to visit</h2>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="lake">Lakes</button>
+      <button class="filter" data-filter="snow">Snow</button>
+      <button class="filter" data-filter="valley">Valleys</button>
+    </div>
+
+    <div class="grid" id="placesGrid">
+      <article class="card" data-type="lake">
+        <div class="card-img srinagar"></div>
+        <div class="card-body">
+          <h3>Srinagar &amp; Dal Lake</h3>
+          <p>Houseboats, Mughal gardens and floating markets.</p>
+        </div>
+      </article>
+      <article class="card" data-type="snow">
+        <div class="card-img gulmarg"></div>
+        <div class="card-body">
+          <h3>Gulmarg</h3>
+          <p>Skiing in winter, wildflower meadows in summer, and the Gondola ride.</p>
+        </div>
+      </article>
+      <article class="card" data-type="valley">
+        <div class="card-img pahalgam"></div>
+        <div class="card-body">
+          <h3>Pahalgam</h3>
+          <p>Pine forests and the Lidder river. Base for the Amarnath trek.</p>
+        </div>
+      </article>
+      <article class="card" data-type="valley">
+        <div class="card-img sonamarg"></div>
+        <div class="card-body">
+          <h3>Sonamarg</h3>
+          <p>Glaciers, alpine streams and the gateway to Ladakh.</p>
+        </div>
+      </article>
+      <article class="card" data-type="lake">
+        <div class="card-img wular"></div>
+        <div class="card-body">
+          <h3>Wular Lake</h3>
+          <p>One of Asia's largest freshwater lakes, calm and uncrowded.</p>
+        </div>
+      </article>
+      <article class="card" data-type="valley">
+        <div class="card-img gurez"></div>
+        <div class="card-body">
+          <h3>Gurez Valley</h3>
+          <p>Remote village life along the Kishanganga river.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section alt" id="seasons">
+    <h2>Best time to visit</h2>
+    <div class="seasons">
+      <div><h3>Spring</h3><p>March to May. Tulip garden in bloom, mild weather.</p></div>
+      <div><h3>Summer</h3><p>June to August. Green meadows, trekking season.</p></div>
+      <div><h3>Autumn</h3><p>September to November. Golden chinar leaves, saffron harvest.</p></div>
+      <div><h3>Winter</h3><p>December to February. Snow, skiing, frozen Dal Lake edges.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="packages">
+    <h2>Packages</h2>
+    <div class="grid">
+      <div class="package">
+        <h3>Short escape</h3>
+        <p class="days">3 days</p>
+        <p>Srinagar and Gulmarg</p>
+        <button class="btn small book" data-pkg="Short escape">Enquire</button>
+      </div>
+      <div class="package featured">
+        <h3>Classic Kashmir</h3>
+        <p class="days">6 days</p>
+        <p>Srinagar, Gulmarg, Pahalgam, Sonamarg</p>
+        <button class="btn small book" data-pkg="Classic Kashmir">Enquire</button>
+      </div>
+      <div class="package">
+        <h3>Slow traveller</h3>
+        <p class="days">9 days</p>
+        <p>Classic route plus Gurez and Wular Lake</p>
+        <button class="btn small book" data-pkg="Slow traveller">Enquire</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="contact">
+    <h2>Plan your trip</h2>
+    <div class="contact-info">
+      <p><strong>Phone:</strong> <a href="tel:+916006555173">+91 6006555173</a></p>
+      <a class="btn whatsapp-btn" href="https://wa.me/916006555173?text=Hi%2C%20I%20want%20to%20plan%20a%20trip%20to%20Kashmir." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <form id="contactForm" novalidate>
+      <label>Name
+        <input type="text" id="name" required />
+      </label>
+      <label>Email
+        <input type="email" id="email" required />
+      </label>
+      <label>Package
+        <select id="package">
+          <option value="">Choose a package</option>
+          <option>Short escape</option>
+          <option>Classic Kashmir</option>
+          <option>Slow traveller</option>
+        </select>
+      </label>
+      <label>Message
+        <textarea id="message" rows="4"></textarea>
+      </label>
+      <p class="msg" id="formMsg" role="status"></p>
+      <button type="submit" class="btn">Send on WhatsApp</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Kashmir Trails. Call or WhatsApp: <a href="tel:+916006555173">+91 6006555173</a></p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/916006555173?text=Hi%2C%20I%20want%20to%20plan%20a%20trip%20to%20Kashmir." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
